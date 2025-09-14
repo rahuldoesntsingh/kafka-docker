@@ -1,0 +1,28 @@
+{
+	"namespace": "shopsphere.avro",
+	"type": "record",
+	"name": "Order",
+	"fields": [
+		{ "name": "order_id", "type": "string" },
+		{ "name": "user_id", "type": "string" },
+		{ "name": "created_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+		{
+			"name": "items",
+			"type": {
+				"type": "array",
+				"items": {
+					"type": "record",
+					"name": "Item",
+					"fields": [
+						{ "name": "product_id", "type": "string" },
+						{ "name": "quantity", "type": "int" },
+						{ "name": "price", "type": "double" }
+					]
+				}
+			}
+		},
+		{ "name": "total_amount", "type": "double" },
+		{ "name": "channel", "type": { "type": "enum", "name": "Channel", "symbols": ["WEB", "MOBILE", "POS"] } },
+		{ "name": "status", "type": { "type": "enum", "name": "Status", "symbols": ["PLACED", "CANCELLED", "REFUNDED", "COMPLETED"] } }
+	]
+}
